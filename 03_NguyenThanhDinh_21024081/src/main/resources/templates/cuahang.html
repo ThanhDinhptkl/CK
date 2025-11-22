@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách Cửa Hàng</title>
+</head>
+<body>
+    <h1>Danh sách Cửa Hàng</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Mã Cửa Hàng</th>
+                <th>Tên</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="cuahang : ${listCuaHangs}">
+                <td th:text="${cuahang.maCuaHang}"></td>
+                <td th:text="${cuahang.ten}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

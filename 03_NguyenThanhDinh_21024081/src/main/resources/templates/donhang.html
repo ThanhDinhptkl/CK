@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Danh sách Đơn Hàng</title>
+<style>
+body {
+	font-family: Arial, sans-serif;
+	margin: 20px;
+}
+
+header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 20px;
+}
+
+header div {
+	font-size: 18px;
+	font-weight: bold;
+}
+
+nav {
+	margin-bottom: 20px;
+}
+
+nav a {
+	text-decoration: none;
+	padding: 10px 20px;
+	margin-right: 10px;
+	background-color: pink;
+	color: white;
+	border-radius: 5px;
+}
+
+nav a:hover {
+	background-color: #0056b3;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+th, td {
+	border: 1px solid #ddd;
+	padding: 8px;
+	text-align: left;
+}
+
+th {
+	background-color: #f2f2f2;
+}
+
+.search-container {
+	margin-bottom: 20px;
+}
+
+.search-container input {
+	padding: 8px;
+	margin-right: 10px;
+	font-size: 14px;
+}
+
+.search-container button {
+	padding: 8px 16px;
+	font-size: 14px;
+	background-color: #007bff;
+	color: white;
+	border-radius: 5px;
+}
+
+.search-container button:hover {
+	background-color: #0056b3;
+}
+</style>
+</head>
+<body>
+	<header>
+		<div>03_NguyễnThanhĐịnh_21024081</div>
+	</header>
+
+	<nav>
+		<a href="/donhang" th:href="@{/donhang}">Danh sách đơn hàng</a> 
+		<a href="/donhang/them" th:href="@{/donhang/them}">Thêm mới Đơn hàng</a>
+	</nav>
+
+	<h1>Danh sách Đơn Hàng</h1>
+
+	<div class="search-container">
+		<form action="/donhang/timkiem" method="get">
+			<input type="text" name="searchTerm"
+				placeholder="Nhập Mã Đơn Hàng hoặc Tên cửa hàng"
+				th:value="${searchTerm}" />
+			<button type="submit">Tìm kiếm</button>
+		</form>
+	</div>
+
+	<table>
+		<thead>
+			<tr>
+				<th>Mã Đơn Hàng</th>
+				<th>Tên Khách Hàng</th>
+				<th>Email</th>
+				<th>Ngày Đặt Hàng</th>
+				<th>Sản Phẩm</th>
+				<th>Trạng Thái</th>
+				<th>Cửa Hàng</th>
+				<th>Hành Động</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="donHang : ${listDonHangs}">
+				<td th:text="${donHang.maDonHang}"></td>
+				<td th:text="${donHang.tenKhachHang}"></td>
+				<td th:text="${donHang.email}"></td>
+				<td th:text="${donHang.ngayDatHang}"></td>
+				<td th:text="${donHang.tenSP}"></td>
+				<td th:text="${donHang.trangThai ? 'Đã xử lý' : 'Chưa xử lý'}"></td>
+				<td th:text="${donHang.cuaHang.ten}"></td>
+				<td>
+					<form action="/donhang/xoa" method="post">
+						<input type="hidden" name="id" th:value="${donHang.id}">
+						<button type="submit" th:if="${donHang.trangThai == false}">Xóa</button>
+					</form>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+
+</body>
+</html>
